@@ -1,0 +1,7 @@
+allowBuilds:
+  core-js: false
+  core-js-pure: false
+  ejs: false
+  vue-demi: false
+  vue-echarts: false
+  yorkie: false

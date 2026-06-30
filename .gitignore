@@ -1,0 +1,59 @@
+# IDE
+/.idea
+/.vscode
+
+# Node
+**/node_modules
+**/dist
+**/package-lock.json
+**/yarn.lock
+**/pnpm-lock.yaml
+
+# PHP
+/server/vendor
+/server/runtime
+/server/composer.json
+/server/composer.lock
+/server/config/install.lock
+
+# 小程序/H5 构建产物
+/uniapp/unpackage
+/uniapp/dist
+/business/unpackage
+/business/dist
+/business/bundle
+
+# 环境配置
+**/.env
+**/.env.development
+**/.env.production
+
+# 上传文件
+/server/public/uploads
+/server/public/mobile
+/server/public/pc
+/server/public/kefu
+/server/public/business
+/server/public/admin
+/server/public/mp-weixin
+
+# 日志
+*.log
+/server/public/nginx.htaccess
+
+# 系统文件
+/index.html
+/.htaccess
+/404.html
+/.user.ini
+/.idea
+/.vscode
+package-lock.json
+composer.json
+composer.lock
+server/public/nginx.htaccess
+
+/index.html
+/.htaccess
+/404.html
+/.user.ini
