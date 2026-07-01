@@ -30,6 +30,13 @@
                 <el-table-column label="订单编号" prop="sn" width="180"></el-table-column>
                 <!-- 订单类型描述 -->
                 <el-table-column label="订单类型" prop="order_type_desc" width="180"></el-table-column>
+                <!-- 是否预约 -->
+                <el-table-column label="是否预约" width="100">
+                    <template slot-scope="scope">
+                        <el-tag size="mini" type="warning" v-if="scope.row.is_appointment">预约</el-tag>
+                        <span v-else>-</span>
+                    </template>
+                </el-table-column>
                 <!-- 卖家的信息 -->
                 <el-table-column label="用户信息" prop="nickname" min-width="120">
                     <template slot-scope="scope">

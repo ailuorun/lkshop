@@ -59,6 +59,14 @@
                             <el-form-item label="商家备注" style="word-break: break-all">
                                 {{ orderData.order_remarks }}
                             </el-form-item>
+                            <el-form-item
+                                label="预约信息"
+                                v-if="orderData.appointment_info && orderData.appointment_info.name"
+                            >
+                                <div>姓名：{{ orderData.appointment_info.name }}</div>
+                                <div>日期：{{ orderData.appointment_info.date }}</div>
+                                <div>联系方式：{{ orderData.appointment_info.mobile }}</div>
+                            </el-form-item>
                         </el-form>
                     </div>
 

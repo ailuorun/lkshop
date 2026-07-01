@@ -42,7 +42,7 @@ class Order extends BaseModel
 
     protected $deleteTime = 'delete_time';
 
-    protected $json = ['address'];
+    protected $json = ['address', 'appointment_info'];
     
     /**
      * @notes 关联售后中

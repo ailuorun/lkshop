@@ -99,6 +99,42 @@
       </view>
     </view>
 
+    <!-- 预约信息 -->
+    <view class="contain store-from" v-if="orderInfo.is_need_appointment">
+      <view class="store-from-item">
+        <text>预约姓名</text>
+        <u-input
+          v-model="orderFrom.appointment_info.name"
+          class="flex-1"
+          type="text"
+          input-align="right"
+          placeholder="请输入预约姓名"
+          :clearable="false"
+        />
+      </view>
+      <view class="store-from-item" @tap="showAppointmentCalendar = true">
+        <text>预约日期</text>
+        <view class="flex-1" style="text-align: right">
+          <text :class="orderFrom.appointment_info.date ? '' : 'lighter'">
+            {{ orderFrom.appointment_info.date || '请选择预约日期' }}
+          </text>
+          <u-icon name="arrow-right" class="m-l-10" />
+        </view>
+      </view>
+      <view class="store-from-item">
+        <text>联系方式</text>
+        <u-input
+          :maxlength="11"
+          v-model="orderFrom.appointment_info.mobile"
+          class="flex-1"
+          type="number"
+          input-align="right"
+          placeholder="请输入联系方式"
+          :clearable="false"
+        />
+      </view>
+    </view>
+
     <!-- 订单商品 -->
     <view class="contain">
       <!-- 商品列表 -->
@@ -548,6 +584,15 @@
       </view>
     </u-popup>
 
+    <!-- 预约日期选择 -->
+    <u-calendar
+      v-model="showAppointmentCalendar"
+      mode="date"
+      :min-date="appointmentMinDate"
+      toolTip="选择预约日期"
+      @change="onAppointmentDateChange"
+    />
+
     <!-- 页面状态 -->
     <page-status :status="pageStatus">
       <template #error>
@@ -641,6 +686,11 @@ export default {
         selffetch_shop_id: "", // 自提门店ID 【门店自提】
         contact: "", // 提货人 【门店自提】
         mobile: "", // 联系电话 【门店自提】
+        appointment_info: {
+          name: "",
+          date: "",
+          mobile: "",
+        },
       },
 
       /** S 优惠券 **/
@@ -673,6 +723,8 @@ export default {
       showDisabled: false, //不可下单商品
       goodsLength: 0,
       showModal: false, //不可下单弹框
+      showAppointmentCalendar: false, // 预约日期选择
+      appointmentMinDate: "", // 最小可选预约日期
     };
   },
 
@@ -814,6 +866,11 @@ export default {
             this.orderInfo = data;
             this.orderFrom.contact = data.selffetch_info.contact;
             this.orderFrom.mobile = data.selffetch_info.mobile;
+            this.orderFrom.appointment_info = data.appointment_info || {
+              name: "",
+              date: "",
+              mobile: "",
+            };
             resolve(data);
           })
           .catch((errMsg) => reject(errMsg));
@@ -980,6 +1037,15 @@ export default {
           }
           break;
       }
+
+      // 预约信息校验
+      if (this.orderInfo.is_need_appointment) {
+        const info = from.appointment_info || {};
+        if (!info.name) throw new Error("请输入预约姓名");
+        if (!info.date) throw new Error("请选择预约日期");
+        if (!/^1[3-9]\d{9}$/.test(info.mobile))
+          throw new Error("请输入正确的联系方式");
+      }
     },
     // 点击提交订单
     onSubmitOrder() {
@@ -1108,6 +1174,21 @@ export default {
     //             break
     //     }
     // },
+    // 选择预约日期
+    onAppointmentDateChange(e) {
+      this.$set(this.orderFrom.appointment_info, "date", e.result);
+      this.showAppointmentCalendar = false;
+    },
+
+    // 获取今天日期
+    getToday() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    },
+
     //不可购买弹框
     handledisBuy() {
       this.$Router.replaceAll({
@@ -1143,6 +1224,7 @@ export default {
       await this.initOrderData();
 
       this.pageStatus = PageStatusEnum["NORMAL"];
+      this.appointmentMinDate = this.getToday();
     } catch (errMsg) {
       this.pageErrorMsg = errMsg;
       this.pageStatus = PageStatusEnum["ERROR"];

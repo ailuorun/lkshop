@@ -40,7 +40,7 @@ class OrderLists extends BaseAdminDataLists implements ListsExtendInterface,List
         $lists = (new Order)::withTrashed()->alias('o')
             ->join('user u','o.user_id = u.id')
             ->join('order_goods og','o.id = og.order_id')
-            ->field('o.id,o.sn,o.order_type,o.order_amount,o.address,o.pay_status,o.order_status,o.create_time,u.id as user_id,u.nickname,u.sn as user_sn,u.avatar,o.delivery_type,o.verification_status,o.express_status,o.order_type,o.is_team_success,o.change_price,o.pay_way,o.user_remark,o.order_remarks')
+            ->field('o.id,o.sn,o.order_type,o.order_amount,o.address,o.pay_status,o.order_status,o.create_time,u.id as user_id,u.nickname,u.sn as user_sn,u.avatar,o.delivery_type,o.verification_status,o.express_status,o.order_type,o.is_team_success,o.change_price,o.pay_way,o.user_remark,o.order_remarks,o.appointment_info')
             ->order('o.id','desc')
             ->append(['order_type_desc','pay_status_desc','order_status_desc','admin_order_btn','delivery_type_desc','delivery_address'])
             ->hidden(['pay_status','order_status','delivery_type','verification_status'])
@@ -60,6 +60,9 @@ class OrderLists extends BaseAdminDataLists implements ListsExtendInterface,List
             $list['contact'] = $list['address']->contact ?? '';
             $list['mobile'] = $list['address']->mobile ?? '';
             unset($list['address']);
+
+            //是否预约订单
+            $list['is_appointment'] = !empty($list['appointment_info']['name']) ? 1 : 0;
 
             //增加订单商品信息，用于导出
             unset($val);

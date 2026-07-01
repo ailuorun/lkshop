@@ -1,7 +1,7 @@
 <template>
     <div class="ls-category-edit">
         <div class="ls-card category-edit__header">
-            <el-page-header @back="$router.go(-1)" :content="id ? '编辑分类' : '新增分类'"></el-page-header>
+            <el-page-header @back="$router.go(-1)" :content="headerContent"></el-page-header>
         </div>
         <el-form ref="form" :model="form" label-width="120px" size="small" :rules="rules">
             <div class="ls-card category-edit__base m-t-16" v-loading="loading">
@@ -58,6 +58,10 @@
                 <el-form-item label="是否显示">
                     <el-switch v-model="form.is_show" :active-value="1" :inactive-value="0"></el-switch>
                 </el-form-item>
+                <el-form-item label="是否预约">
+                    <el-switch v-model="form.is_appointment" :active-value="1" :inactive-value="0"></el-switch>
+                    <div class="muted xs">开启后，该分类下的商品下单前需填写预约信息（姓名、日期、联系方式）</div>
+                </el-form-item>
             </div>
             <!-- <div class="ls-card category-edit__pc m-t-16" v-if="hasPid == 0">
                 <div class="nr weight-500 m-b-20">PC商城</div>
@@ -106,7 +110,15 @@ export default class AddCategory extends Vue {
         image: '',
         sort: '',
         is_show: 1,
-        is_recommend: 0
+        is_recommend: 0,
+        is_appointment: 0
+    }
+
+    get headerContent() {
+        if (this.id) {
+            return '编辑分类'
+        }
+        return this.$route.query.type === 'appointment' ? '新增预约分类' : '新增分类'
     }
 
     rules = {
@@ -160,6 +172,9 @@ export default class AddCategory extends Vue {
 
     created() {
         this.id = this.$route.query.id
+        if (this.$route.query.type === 'appointment' && !this.id) {
+            this.form.is_appointment = 1
+        }
         this.id && this.getCategoryDetail()
         this.getCategoryList()
     }

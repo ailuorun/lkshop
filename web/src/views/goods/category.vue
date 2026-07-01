@@ -14,6 +14,9 @@
                 <el-button size="small" type="primary" @click="$router.push('/goods/category_edit')"
                     >新增商品分类</el-button
                 >
+                <el-button size="small" type="warning" @click="$router.push('/goods/category_edit?type=appointment')"
+                    >新增预约分类</el-button
+                >
             </div>
             <div class="ls-content__table m-t-16" v-loading="pager.loading">
                 <u-table
@@ -49,6 +52,7 @@
                             </el-switch>
                         </template>
                     </u-table-column>
+                    <u-table-column prop="is_appointment_desc" label="是否预约"> </u-table-column>
                     <u-table-column prop="goods_num" label="商品数量"> </u-table-column>
                     <u-table-column prop="sort" label="排序"> </u-table-column>
                     <u-table-column label="操作">
